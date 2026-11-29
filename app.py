@@ -16,7 +16,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, quote_plus, urlparse
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tritrack.db")
-HOST, PORT = "127.0.0.1", 5000
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "5000"))
 
 
 # =====================================================================

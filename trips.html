@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h2>Trips</h2><p class="sub">Search by date, driver or destination. Edit a trip to correct it, or delete it.</p>
+<div class="panel"><form method="get"><div class="grid">
+<div><label for="date">Date</label><input id="date" name="date" type="date" value="{{ q.date }}"></div>
+<div><label for="driver">Driver</label><select id="driver" name="driver"><option value="">All drivers</option>
+{% for d in drivers %}<option value="{{ d.driver_id }}" {{ 'selected' if q.driver == d.driver_id }}>{{ d.driver_id }} - {{ d.name }}</option>{% endfor %}</select></div>
+<div><label for="dest">Destination contains</label><input id="dest" name="dest" value="{{ q.dest }}"></div></div>
+<div class="row"><button>Search</button><a class="btn ghost" href="{{ url_for('trips') }}">Clear</a></div></form></div>
+<div class="panel">{% if trips %}<table><tr><th>ID</th><th>Date</th><th>Driver</th><th>Route</th><th class="n">km</th><th class="n">Pax</th><th>Type</th><th class="n">Fare</th><th></th></tr>
+{% for t in trips %}<tr><td>{{ t.trip_id }}</td><td>{{ t.date }}</td><td>{{ t.driver_id }}</td><td>{{ t.origin }} to {{ t.destination }}</td>
+<td class="n">{{ '%g' % t.distance_km }}</td><td class="n">{{ '-' if t.trip_type == 'Special' else t.passengers }}</td>
+<td><span class="tag {{ 's' if t.trip_type == 'Special' }}">{{ t.trip_type }}</span></td><td class="n">P{{ '{:,.2f}'.format(t.fare) }}</td>
+<td><a class="btn ghost sm" href="{{ url_for('trip_form', trip_id=t.trip_id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('delete_trip', trip_id=t.trip_id) }}" onsubmit="return confirm('Delete {{ t.trip_id }}?')"><button class="warn sm">Delete</button></form></td></tr>{% endfor %}</table>
+<div class="totals"><div><small>Trips shown</small><b>{{ trips|length }}</b></div><div><small>Total fares</small><b>P{{ '{:,.2f}'.format(total) }}</b></div></div>
+{% else %}<p class="empty">No trips match. Log a trip or clear the filters.</p>{% endif %}</div>
+{% endblock %}

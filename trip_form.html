@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ 'Edit trip ' ~ trip_id if trip_id else 'Log a trip' }}</h2><p class="sub">The fare is computed automatically and saved with the trip.</p>
+{% if drivers %}<div class="panel"><form method="post" data-live><div class="grid">
+<div><label for="driver_id">Driver</label><select id="driver_id" name="driver_id" required><option value="">Choose driver</option>
+{% for d in drivers %}<option value="{{ d.driver_id }}" {{ 'selected' if trip and trip.driver_id == d.driver_id }}>{{ d.driver_id }} - {{ d.name }}</option>{% endfor %}</select></div>
+<div><label for="date">Date</label><input id="date" name="date" type="date" value="{{ trip.date if trip else today }}" required></div>
+<div><label for="origin">Origin</label><input id="origin" name="origin" value="{{ trip.origin if trip else '' }}" required></div>
+<div><label for="destination">Destination</label><input id="destination" name="destination" value="{{ trip.destination if trip else '' }}" required></div>
+{% include "_trip_fields.html" %}</div>{% include "_meter.html" %}
+<div class="row"><button>{{ 'Save changes' if trip_id else 'Save trip' }}</button>
+{% if trip_id %}<a class="btn ghost" href="{{ url_for('trips') }}">Cancel</a>{% endif %}</div></form></div>
+{% else %}<div class="panel empty">Register a driver first, then you can log trips. <a href="{{ url_for('drivers') }}">Go to Drivers</a></div>{% endif %}
+{% endblock %}{% block script %}{% if drivers %}{% include "_live.html" %}{% endif %}{% endblock %}

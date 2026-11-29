@@ -1,0 +1,7 @@
+{% set t = trip or {} %}
+<div><label for="trip_type">Trip type</label><select id="trip_type" name="trip_type">
+ <option value="Regular" {{ 'selected' if t.trip_type != 'Special' }}>Regular (shared)</option>
+ <option value="Special" {{ 'selected' if t.trip_type == 'Special' }}>Special (exclusive)</option></select></div>
+<div><label for="distance_km">Distance (km)</label><input id="distance_km" name="distance_km" type="number" min="0.1" step="0.1" value="{{ t.distance_km or '' }}" required></div>
+<div class="reg"><label for="passengers">Passengers</label><input id="passengers" name="passengers" type="number" min="1" step="1" value="{{ t.passengers or 1 }}"></div>
+<div class="spe"><label for="waiting_time">Waiting time (minutes)</label><input id="waiting_time" name="waiting_time" type="number" min="0" step="1" value="{{ t.waiting_time or 0 }}"></div>

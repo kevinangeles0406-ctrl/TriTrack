@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h2>Compute fare</h2><p class="sub">Check a fare from the fare matrix. Nothing is saved.</p>
+<div class="panel"><form data-live onsubmit="return false"><div class="grid">{% include "_trip_fields.html" %}</div>{% include "_meter.html" %}</form></div>
+{% endblock %}{% block script %}{% include "_live.html" %}{% endblock %}

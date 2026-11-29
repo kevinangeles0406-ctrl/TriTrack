@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2>Reports</h2><p class="sub">Total trips and earnings per day and per driver.</p>
+<div class="panel"><form method="get"><div class="grid"><div><label for="date">Date (leave blank for all)</label><input id="date" name="date" type="date" value="{{ date }}"></div></div>
+<div class="row"><button>Show report</button></div></form></div>
+<div class="panel"><div class="totals"><div><small>Total trips</small><b>{{ r.total_trips }}</b></div><div><small>Total earnings</small><b>P{{ '{:,.2f}'.format(r.total_earnings) }}</b></div></div></div>
+{% if r.total_trips %}
+<div class="panel"><h3>Daily summary</h3><table><tr><th>Date</th><th class="n">Trips</th><th class="n">Earnings</th></tr>
+{% for x in r.per_day %}<tr><td>{{ x.date }}</td><td class="n">{{ x.n }}</td><td class="n">P{{ '{:,.2f}'.format(x.total) }}</td></tr>{% endfor %}</table></div>
+<div class="panel"><h3>Per-driver summary</h3><table><tr><th>ID</th><th>Name</th><th class="n">Trips</th><th class="n">Earnings</th></tr>
+{% for x in r.per_driver %}<tr><td>{{ x.driver_id }}</td><td>{{ x.name }}</td><td class="n">{{ x.n }}</td><td class="n">P{{ '{:,.2f}'.format(x.total) }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="panel empty">No trips recorded for this selection.</div>{% endif %}
+{% endblock %}

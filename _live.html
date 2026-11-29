@@ -1,0 +1,14 @@
+<script>
+const f=document.querySelector('form[data-live]');
+function sync(){
+  const sp=f.elements.trip_type.value==='Special';
+  f.querySelectorAll('.reg').forEach(e=>e.classList.toggle('hide',sp));
+  f.querySelectorAll('.spe').forEach(e=>e.classList.toggle('hide',!sp));
+  document.getElementById('mlabel').textContent=sp?'Special trip fare':'Regular trip fare';
+  const q=new URLSearchParams({trip_type:f.elements.trip_type.value,distance_km:f.elements.distance_km.value,
+    passengers:f.elements.passengers.value,waiting_time:f.elements.waiting_time.value});
+  fetch('/api/fare?'+q).then(r=>r.json()).then(d=>{
+    document.getElementById('meter').textContent='P'+Number(d.fare).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})});
+}
+f.addEventListener('input',sync);sync();
+</script>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>Fare matrix</h2><p class="sub">Sample rates used for every fare. Changes apply to trips logged or edited from now on.</p>
+<div class="panel"><form method="post"><div class="grid">
+{% for name, label, hint in fields %}<div><label for="{{ name }}">{{ label }}</label><input id="{{ name }}" name="{{ name }}" type="number" min="0" step="0.5" value="{{ m.get_rate(name) }}" required><small>{{ hint }}</small></div>{% endfor %}</div>
+<div class="row"><button>Save fare matrix</button></div></form></div>
+<div class="panel"><p style="margin:0">Regular fare = (base fare + extra km x per-km rate) x passengers. Special fare = km x special rate (at least the base fare) + P1 per waiting minute.</p></div>
+{% endblock %}

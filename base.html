@@ -1,20 +1,147 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TriTrack</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TriTrack</title>
+
+    <style>
+        :root {
+            --bg: #EEF3F3;
+            --card: #FFFFFF;
+            --ink: #12262A;
+            --muted: #5B6F73;
+            --line: #D3DEDE;
+            --brand: #0E5A5A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--brand);
+            color: white;
+        }
+
+        .bar, nav, main {
+            max-width: 1040px;
+            margin: auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .bar {
+            padding-top: 14px;
+            padding-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .bar p {
+            margin: 2px 0 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-bottom: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.16);
+        }
+
+        main {
+            padding-top: 24px;
+            padding-bottom: 40px;
+        }
+
+        .panel {
+            max-width: 720px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 9px 15px;
+            border-radius: 6px;
+            background: var(--brand);
+            color: white;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #094747;
+        }
+    </style>
+</head>
+
 <body>
-<header><div class="bar"><h1>TriTrack</h1><span>Fares and trip records for TODA operators</span></div>
-<nav>{% set ep = request.endpoint %}
-<a href="{{ url_for('drivers') }}" class="{{ 'on' if ep=='drivers' }}">Drivers</a>
-<a href="{{ url_for('fare') }}" class="{{ 'on' if ep=='fare' }}">Compute fare</a>
-<a href="{{ url_for('trip_form') }}" class="{{ 'on' if ep=='trip_form' }}">Log a trip</a>
-<a href="{{ url_for('trips') }}" class="{{ 'on' if ep=='trips' }}">Trips</a>
-<a href="{{ url_for('reports') }}" class="{{ 'on' if ep=='reports' }}">Reports</a>
-<a href="{{ url_for('matrix') }}" class="{{ 'on' if ep=='matrix' }}">Fare matrix</a></nav></header>
-<main>
-{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}
-{% block content %}{% endblock %}
-</main>
-{% block script %}{% endblock %}
-</body></html>
+
+    <header>
+        <div class="bar">
+            <h1>TriTrack</h1>
+            <p>Tricycle Fare Computation and Trip Logging System for TODA Operators</p>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="/drivers">Drivers</a>
+            <a href="/fare">Compute Fare</a>
+            <a href="/trips/new">Log a Trip</a>
+            <a href="/trips">Trips</a>
+            <a href="/reports">Reports</a>
+            <a href="/matrix">Fare Matrix</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Welcome to TriTrack</h2>
+
+            <p>
+                Use the navigation links to register drivers,
+                calculate fares, record trips, review reports,
+                and manage the fare matrix.
+            </p>
+
+            <a class="button" href="/trips">
+                Open Trip Records
+            </a>
+        </section>
+    </main>
+
+</body>
+</html>
